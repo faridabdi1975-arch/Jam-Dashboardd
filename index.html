@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Project Dashboard - Jam Polypropylene Purification Unit</title>
+    <!-- Inter Font CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #1e293b;
+            --bg-card-header: #0f172a;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --cyan: #38bdf8;
+            --emerald: #34d399;
+            --amber: #fbbf24;
+            --rose: #f43f5e;
+            --indigo: #818cf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 24px 16px;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header */
+        .header-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-box h1 {
+            font-size: 1.45rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .badge-status {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--emerald);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+        }
+
+        .kpi-card.cyan::before { background: var(--cyan); }
+        .kpi-card.emerald::before { background: var(--emerald); }
+        .kpi-card.rose::before { background: var(--rose); }
+        .kpi-card.amber::before { background: var(--amber); }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .kpi-footer {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Panels */
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: var(--bg-card-header);
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--cyan);
+        }
+
+        .panel-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+            min-width: 650px;
+        }
+
+        th {
+            background: #0f172a;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Progress Bar in Table */
+        .prog-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 130px;
+        }
+
+        .prog-bg {
+            background: #334155;
+            height: 7px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .prog-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 4px;
+        }
+
+        /* Badges */
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .tag-emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+        .tag-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+        .tag-rose { background: rgba(244, 63, 94, 0.15); color: var(--rose); }
+        .tag-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1. Header -->
+    <header class="header-box">
+        <div>
+            <h1>Jam Polypropylene (PP) Purification Unit Construction Project</h1>
+            <p class="header-subtitle">Location: Asaluyeh - Pars Special Economic Energy Zone (PSEEZ) | Budget: € 6,000,000 | Contract Duration: 10 Months</p>
+        </div>
+        <div class="badge-status">Report Period: Week 24 (August 2026) | Overall Status: Active</div>
+    </header>
+
+    <!-- 2. KPI Cards -->
+    <div class="kpi-grid">
+        <div class="kpi-card cyan">
+            <div>
+                <div class="kpi-title">Overall Physical Progress (Actual)</div>
+                <div class="kpi-value">58.4 %</div>
+            </div>
+            <div class="kpi-footer">Planned Progress: 62.0 %</div>
+        </div>
+
+        <div class="kpi-card rose">
+            <div>
+                <div class="kpi-title">Schedule Variance (SV)</div>
+                <div class="kpi-value" style="color: var(--rose);">-3.6 %</div>
+            </div>
+            <div class="kpi-footer">Status: Minor recoverable delay</div>
+        </div>
+
+        <div class="kpi-card amber">
+            <div>
+                <div class="kpi-title">Cost / Financial Progress</div>
+                <div class="kpi-value">52.8 %</div>
+            </div>
+            <div class="kpi-footer">Disbursed Amount: € 3,168,000</div>
+        </div>
+
+        <div class="kpi-card emerald">
+            <div>
+                <div class="kpi-title">Safe Working Hours (LTI Free)</div>
+                <div class="kpi-value">158,200</div>
+            </div>
+            <div class="kpi-footer">Cumulative Man-Hours without LTI</div>
+        </div>
+    </div>
+
+    <!-- 3. EPC Progress Table -->
+    <section class="panel">
+        <div class="panel-header">1. EPC Execution Progress (Engineering, Procurement, Construction)</div>
+        <div class="panel-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scope of Work</th>
+                        <th>Weight</th>
+                        <th>Planned (Cum.)</th>
+                        <th>Actual (Cum.)</th>
+                        <th>Variance</th>
+                        <th>Performance Status</th>
+                        <th>Key Notes & Highlights</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Engineering & Design</strong></td>
+                        <td>15 %</td>
+                        <td>92.0 %</td>
+                        <td>
+                            <div class="prog-cell">
+                                <span>89.5 %</span>
+                                <div class="prog-bg"><div class="prog-fill" style="width: 89.5%;"></div></div>
+                            </div>
+                        </td>
+                        <td style="color: var(--rose);">-2.5 %</td>
+                        <td><span class="tag tag-emerald">Under Control</span></td>
+                        <td style="font-size: 0.82rem; color: var(--text-muted);">Procurement packages finalized; 90% of detailed civil/structural drawings issued.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Procurement & Supply</strong></td>
+                        <td>55 %</td>
+                        <td>64.0 %</td>
+                        <td>
+                            <div class="prog-cell">
+                                <span>59.0 %</span>
+                                <div class="prog-bg"><div class="prog-fill" style="width: 59%;"></div></div>
+                            </div>
+                        </td>
+                        <td style="color: var(--rose);">-5.0 %</td>
+                        <td><span class="tag tag-amber">Action Required</span></td>
+                        <td style="font-size: 0.82rem; color: var(--text-muted);">Piping materials finalized; distillation column manufacturer in hydrostatic test stage.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Construction & Erection</strong></td>
+                        <td>27 %</td>
+                        <td>42.0 %</td>
+                        <td>
+                            <div class="prog-cell">
+                                <span>39.8 %</span>
+                                <div class="prog-bg"><div class="prog-fill" style="width: 39.8%;"></div></div>
+                            </div>
+                        </td>
+                        <td style="color: var(--rose);">-2.2 %</td>
+                        <td><span class="tag tag-cyan">Favorable</span></td>
+                        <td style="font-size: 0.82rem; color: var(--text-muted);">Heavy equipment foundation concrete finished; steel structure erection commenced.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pre-Commissioning & Commissioning</strong></td>
+                        <td>3 %</td>
+                        <td>0.0 %</td>
+                        <td>
+                            <div class="prog-cell">
+                                <span>0.0 %</span>
+                                <div class="prog-bg"><div class="prog-fill" style="width: 0%;"></div></div>
+                            </div>
+                        </td>
+                        <td style="color: var(--emerald);">0.0 %</td>
+                        <td><span class="tag tag-emerald">On Schedule</span></td>
+                        <td style="font-size: 0.82rem; color: var(--text-muted);">Preparation of commissioning procedures and final P&IDs ongoing.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 4. Key Equipment Status Table -->
+    <section class="panel">
+        <div class="panel-header">2. Key Equipment & Long-Lead Items Status</div>
+        <div class="panel-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Equipment / Package Name</th>
+                        <th>Manufacturer / Origin</th>
+                        <th>PO Status</th>
+                        <th>Manufacturing Progress</th>
+                        <th>Site Dispatch Plan</th>
+                        <th>Expected Delivery</th>
+                        <th>Identified Risk</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Purification Distillation Column (C-101)</strong></td>
+                        <td>Domestic Vendor</td>
+                        <td>PO Finalized</td>
+                        <td>85 % (Rolling & Testing)</td>
+                        <td>Week 28</td>
+                        <td>2026-09-06</td>
+                        <td><span class="tag tag-rose">Heavy-haul transit logistics delays</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Propylene Recovery Compressor</strong></td>
+                        <td>International Supplier</td>
+                        <td>LC Opened</td>
+                        <td>70 % (Mechanical Assembly)</td>
+                        <td>Week 30</td>
+                        <td>2026-09-21</td>
+                        <td><span class="tag tag-amber">Customs clearance & inspection timing</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unit Catalysts & Chemicals</strong></td>
+                        <td>Specialty Supplier</td>
+                        <td>PO Finalized</td>
+                        <td>100 % (Packed & Ready)</td>
+                        <td>Week 26</td>
+                        <td>2026-08-21</td>
+                        <td><span class="tag tag-emerald">None (Ready for site warehousing)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instrumentation & Control Package (DCS/ESD)</strong></td>
+                        <td>Engineering Consortium</td>
+                        <td>Loop Finalization Stage</td>
+                        <td>60 % (Cabinets Assembled)</td>
+                        <td>Week 29</td>
+                        <td>2026-09-11</td>
+                        <td><span class="tag tag-amber">Protocol compatibility with existing DCS</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 5. Bottlenecks & Action Plan Table -->
+    <section class="panel">
+        <div class="panel-header">3. Critical Bottlenecks, Constraints & Approved Action Plan</div>
+        <div class="panel-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No.</th>
+                        <th>Critical Issue / Bottleneck</th>
+                        <th>Impacted Area</th>
+                        <th>Severity</th>
+                        <th>Approved Corrective Action</th>
+                        <th>Action Owner</th>
+                        <th>Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">1</td>
+                        <td><strong>Delay in heavy distillation column delivery due to oversize road transit permits</strong></td>
+                        <td>Procurement / Site</td>
+                        <td><span class="tag tag-rose">High</span></td>
+                        <td style="font-size: 0.82rem;">Advance coordination with traffic police and route escort convoy mobilization.</td>
+                        <td>Logistics & Security</td>
+                        <td><span class="tag tag-cyan">Week 25</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">2</td>
+                        <td><strong>Piping tie-in interface clash with operating refinery unit</strong></td>
+                        <td>Construction</td>
+                        <td><span class="tag tag-amber">Medium</span></td>
+                        <td style="font-size: 0.82rem;">Conduct HAZOP interface sessions and execute works during the scheduled shutdown window.</td>
+                        <td>Site Manager & HSE</td>
+                        <td><span class="tag tag-cyan">Week 26</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">3</td>
+                        <td><strong>Need to accelerate civil structural foundations due to high summer temperatures</strong></td>
+                        <td>Civil / Site</td>
+                        <td><span class="tag tag-amber">Medium</span></td>
+                        <td style="font-size: 0.82rem;">Implement two-shift work schedule focusing concrete pours during cooler night hours.</td>
+                        <td>Civil Contractor</td>
+                        <td><span class="tag tag-rose">Immediate (W24)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
